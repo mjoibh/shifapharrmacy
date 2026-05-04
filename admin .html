@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>لوحة الأدمن - صيدلية أرض الشفاء</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <style>
+        /* أنماط إضافية خاصة بلوحة التحكم */
+        .admin-panel { background: #f9f9f9; padding: 20px; border-radius: 12px; margin-top: 20px; }
+        .form-group { margin-bottom: 15px; }
+        .form-group label { display: block; margin-bottom: 5px; font-weight: bold; }
+        .form-group input, .form-group textarea, .form-group select { width: 100%; padding: 8px; border: 1px solid #ddd; border-radius: 6px; }
+        button { background: #2c7a4d; color: white; border: none; padding: 10px 20px; border-radius: 6px; cursor: pointer; }
+        button:hover { background: #1e5a3a; }
+        .medicine-table { width: 100%; border-collapse: collapse; margin-top: 20px; }
+        .medicine-table th, .medicine-table td { border: 1px solid #ddd; padding: 8px; text-align: center; }
+        .medicine-table th { background: #2c7a4d; color: white; }
+        .edit-btn, .delete-btn { padding: 5px 10px; margin: 0 2px; border: none; border-radius: 4px; cursor: pointer; }
+        .edit-btn { background: #2196F3; color: white; }
+        .delete-btn { background: #f44336; color: white; }
+        .logout-btn { background: #555; margin-bottom: 20px; }
+        /* Modal */
+        .modal { display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.5); justify-content: center; align-items: center; }
+        .modal-content { background: white; padding: 20px; border-radius: 12px; width: 90%; max-width: 500px; }
+        .close { float: left; cursor: pointer; font-size: 24px; }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="container">
+            <h1>👨‍⚕️ لوحة إدارة الصيدلية</h1>
+            <button id="logoutBtn" class="logout-btn">🚪 تسجيل خروج</button>
+        </div>
+    </header>
+
+    <main class="container">
+        <div class="admin-panel">
+            <h2>➕ إضافة دواء جديد</h2>
+            <form id="addMedicineForm">
+                <div class="form-group">
+                    <label>اسم الدواء *</label>
+                    <input type="text" id="medName" required>
+                </div>
+                <div class="form-group">
+                    <label>السعر (ج.س) *</label>
+                    <input type="number" id="medPrice" step="0.01" required>
+                </div>
+                <div class="form-group">
+                    <label>الوصف</label>
+                    <textarea id="medDescription" rows="3"></textarea>
+                </div>
+                <div class="form-group">
+                    <label>التصنيف</label>
+                    <input type="text" id="medCategory" placeholder="مثال: مسكنات, مضادات حيوية">
+                </div>
+                <div class="form-group">
+                    <label>الكمية (المخزون)</label>
+                    <input type="number" id="medStock" value="0">
+                </div>
+                <div class="form-group">
+                    <label>صورة الدواء</label>
+                    <input type="file" id="medImage" accept="image/*">
+                </div>
+                <button type="submit">💾 إضافة الدواء</button>
+            </form>
+        </div>
+
+        <div class="admin-panel">
+            <h2>📋 قائمة الأدوية</h2>
+            <table class="medicine-table" id="medicinesTable">
+                <thead>
+                    <tr>
+                        <th>الاسم</th>
+                        <th>السعر</th>
+                        <th>التصنيف</th>
+                        <th>الكمية</th>
+                        <th>إجراءات</th>
+                    </tr>
+                </thead>
+                <tbody id="medicinesTableBody"></tbody>
+            </table>
+        </div>
+    </main>
+
+    <!-- نافذة تعديل منبثقة -->
+    <div id="editModal" class="modal">
+        <div class="modal-content">
+            <span class="close">&times;</span>
+            <h3>✏️ تعديل الدواء</h3>
+            <form id="editForm">
+                <input type="hidden" id="editId">
+                <div class="form-group">
+                    <label>الاسم</label>
+                    <input type="text" id="editName" required>
+                </div>
+                <div class="form-group">
+                    <label>السعر (ج.س)</label>
+                    <input type="number" id="editPrice" step="0.01" required>
+                </div>
+                <div class="form-group">
+                    <label>الوصف</label>
+                    <textarea id="editDescription" rows="3"></textarea>
+                </div>
+                <div class="form-group">
+                    <label>التصنيف</label>
+                    <input type="text" id="editCategory">
+                </div>
+                <div class="form-group">
+                    <label>الكمية</label>
+                    <input type="number" id="editStock">
+                </div>
+                <div class="form-group">
+                    <label>صورة جديدة (اختياري)</label>
+                    <input type="file" id="editImage" accept="image/*">
+                </div>
+                <button type="submit">💾 حفظ التعديلات</button>
+            </form>
+        </div>
+    </div>
+
+    <script src="dashboard.js"></script>
+</body>
+</html>

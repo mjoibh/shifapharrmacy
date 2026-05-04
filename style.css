@@ -1,0 +1,154 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+body {
+    background: linear-gradient(135deg, #e8f5e9 0%, #e3f2fd 100%);
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 20px;
+}
+
+header {
+    background: linear-gradient(90deg, #1b5e2a, #0d47a1);
+    color: white;
+    padding: 20px 0;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+}
+
+header .container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 15px;
+}
+
+h1 {
+    font-size: 1.8rem;
+}
+
+.header-actions {
+    display: flex;
+    gap: 15px;
+    align-items: center;
+}
+
+.search-input {
+    padding: 8px 15px;
+    border-radius: 30px;
+    border: none;
+    width: 250px;
+    font-size: 1rem;
+}
+
+.whatsapp-header {
+    background: #25D366;
+    color: white;
+    padding: 8px 15px;
+    border-radius: 30px;
+    text-decoration: none;
+    font-weight: bold;
+}
+
+.medicines-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 25px;
+    margin: 40px 0;
+}
+
+.medicine-card {
+    background: white;
+    border-radius: 20px;
+    overflow: hidden;
+    box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+    transition: transform 0.2s;
+}
+.medicine-card:hover { transform: translateY(-5px); }
+
+.medicine-image {
+    width: 100%;
+    height: 180px;
+    object-fit: cover;
+    background: #f0f0f0;
+}
+.no-image {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 48px;
+    background: #e0e0e0;
+}
+
+.medicine-info {
+    padding: 15px;
+}
+.medicine-info h3 {
+    color: #1b5e2a;
+    margin-bottom: 8px;
+}
+.price {
+    font-size: 1.3rem;
+    font-weight: bold;
+    color: #0d47a1;
+    margin: 10px 0;
+}
+.whatsapp-btn {
+    display: inline-block;
+    background: #25D366;
+    color: white;
+    text-decoration: none;
+    padding: 8px 15px;
+    border-radius: 30px;
+    font-weight: bold;
+    text-align: center;
+    transition: 0.2s;
+}
+.whatsapp-btn:hover { background: #128C7E; }
+
+footer {
+    background: #0a2e1a;
+    color: white;
+    padding: 30px 0;
+    margin-top: 50px;
+}
+.footer-content {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 30px;
+}
+.map-container {
+    flex: 1;
+    min-width: 250px;
+    height: 250px;
+    border-radius: 12px;
+    overflow: hidden;
+}
+.contact-info {
+    flex: 1;
+}
+.contact-info a {
+    color: #25D366;
+    text-decoration: none;
+}
+.copyright {
+    text-align: center;
+    margin-top: 20px;
+    font-size: 0.8rem;
+    opacity: 0.7;
+}
+@media (max-width: 768px) {
+    header .container { flex-direction: column; }
+    .search-input { width: 100%; }
+}
